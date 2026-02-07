@@ -1,0 +1,670 @@
+CODE1 COMPLEX
+
+
+#include <iostream>
+using namespace std;
+
+class Complex {
+private:
+    double real, imag;
+
+public:
+    // Default constructor
+    Complex() : real(0), imag(0) {}
+
+    // Parameterized constructor
+    Complex(double r, double i) : real(r), imag(i) {}
+
+    // Overload '+' operator to add two complex numbers
+    Complex operator+(const Complex& other) {
+        return Complex(real + other.real, imag + other.imag);
+    }
+
+    // Overload '*' operator to multiply two complex numbers
+    Complex operator*(const Complex& other) {
+        return Complex(real * other.real - imag * other.imag, real * other.imag + imag * other.real);
+    }
+
+    // Overload '>>' operator to input complex number
+    friend istream& operator>>(istream& in, Complex& c) {
+        in >> c.real >> c.imag;
+        return in;
+    }
+
+    // Overload '<<' operator to output complex number
+    friend ostream& operator<<(ostream& out, const Complex& c) {
+        out << c.real << " + " << c.imag << "i";
+        return out;
+    }
+};
+
+int main() {
+    Complex c1, c2, sum, product;
+
+    cout << "Enter first complex number (real and imaginary parts): ";
+    cin >> c1;
+
+    cout << "Enter second complex number (real and imaginary parts): ";
+    cin >> c2;
+
+    sum = c1 + c2;
+    cout << "Sum: " << sum << endl;
+
+    product = c1 * c2;
+    cout << "Product: " << product << endl;
+
+    return 0;
+}
+
+
+
+CODE 2 STUDENT DATABASE
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class StudData { // Define StudData first
+    string caddress;
+    long int telno;
+    long int dlno;
+    friend class Student;
+
+public:
+    // Default Constructor
+    StudData() {
+        caddress = "";
+        telno = 0;
+        dlno = 0;
+    }
+
+    void getStudData() {
+        cout << "Enter Contact Address: ";
+        cin.ignore();
+        getline(cin, caddress);
+        cout << "Enter Telephone Number: ";
+        cin >> telno;
+        cout << "Enter Driving License Number: ";
+        cin >> dlno;
+    }
+
+    void dispStudData() {
+        cout << "Contact Address: " << caddress << endl;
+        cout << "Telephone Number: " << telno << endl;
+        cout << "Driving License Number: " << dlno << endl;
+    }
+};
+
+class Student { // Define Student after StudData
+    string name;
+    int roll_no;
+    string cls;
+    char* division;
+    string dob;
+    char* bloodgroup;
+    static int count;
+
+public:
+    // Default Constructor
+    Student() {
+        name = "";
+        roll_no = 0;
+        cls = "";
+        division = new char[10];
+        dob = "dd/mm/yyyy";
+        bloodgroup = new char[5];
+    }
+
+    // Destructor
+    ~Student() {
+        delete[] division;
+        delete[] bloodgroup;
+        count--;
+    }
+
+    static int getCount() {
+        return count;
+    }
+
+    void getData(StudData*);
+    void dispData(StudData*);
+};
+
+inline void Student::getData(StudData* st) {
+    cout << "Enter Student Name: ";
+    cin.ignore();
+    getline(cin, name);
+    cout << "Enter Roll Number: ";
+    cin >> roll_no;
+    cout << "Enter Class: ";
+    cin.ignore();
+    getline(cin, cls);
+    cout << "Enter Division (e.g., A, B): ";
+    cin >> division;
+    cout << "Enter Date of Birth (dd/mm/yyyy): ";
+    cin.ignore();
+    getline(cin, dob);
+    cout << "Enter Blood Group (e.g., O+): ";
+    cin >> bloodgroup;
+    st->getStudData();
+    count++;
+}
+
+inline void Student::dispData(StudData* st1) {
+    cout << "Student Name: " << name << endl;
+    cout << "Roll Number: " << roll_no << endl;
+    cout << "Class: " << cls << endl;
+    cout << "Division: " << division << endl;
+    cout << "Date of Birth: " << dob << endl;
+    cout << "Blood Group: " << bloodgroup << endl;
+    st1->dispStudData();
+}
+
+int Student::count = 0;
+
+int main() {
+    Student* stud1[100];
+    StudData* stud2[100];
+    int n = 0;
+    char ch;
+
+    do {
+        stud1[n] = new Student;
+        stud2[n] = new StudData;
+        stud1[n]->getData(stud2[n]);
+        n++;
+        cout << "Do you want to add another student (y/n): ";
+        cin >> ch;
+    } while (ch == 'y' || ch == 'Y');
+
+    for (int i = 0; i < n; i++) {
+        cout << "---------------------------------------------------------------" << endl;
+        stud1[i]->dispData(stud2[i]);
+    }
+
+    cout << "---------------------------------------------------------------" << endl;
+    cout << "Total Students: " << Student::getCount() << endl;
+    cout << "---------------------------------------------------------------" << endl;
+
+    for (int i = 0; i < n; i++) {
+        delete stud1[i];
+        delete stud2[i];
+    }
+
+    return 0;
+}
+
+
+CODE 3 BOOK&TAPE
+
+
+#include<iostream>
+#include<string>
+using namespace std;
+class Publication{
+    private:
+    string title;
+    float price;
+
+    public:
+    void add(){
+        cout<<"enter title:";
+        cin.ignore();
+        getline(cin,title);
+        cout<<endl<<"enter price:";
+        cin>>price;
+        if(price<=0){
+            cout<<"price cant be negative set to 0";
+            price=0;
+        }
+    }
+    void display() const{
+        cout<<title;
+        cout<<price;
+    }
+};
+class Book : public Publication{
+    private:
+    int pagecount;
+    public:
+    void addbook(){
+        try{
+            add();
+            cout<<"enter total page:";
+            cin>>pagecount;
+            if(pagecount<=0){
+                throw pagecount;
+            }
+
+        }
+        catch(...){
+            cout<<"handled";
+            pagecount=0;
+        }
+        }
+    void displaybook() const{
+        display();
+        cout<<"total page are"<<pagecount;
+
+    }
+
+};
+class Tape: public Publication{
+    private:
+    float duration;
+    public:
+
+    void addtape(){
+        try{
+            add();
+            cout<<"enter duration of tape";
+            cin>>duration;
+            if(duration<=0){
+                throw duration;
+            }
+
+    }
+        catch(...){
+            cout<<"handled";
+            duration=0;
+        }
+    }
+    void displaytape()const{
+        display();
+        cout<<"duration is:"<<duration;
+    }
+};
+int main(){
+    Book books[10];
+    Tape tapes[10];
+    int choice=0, boook_count=0,tape_count=0;
+    while(choice!=5){
+        cout<<"Book Publication System:"<<endl;
+        cout<<"1.Add Book"<<endl;
+        cout<<"2.Add Tape"<<endl;
+        cout<<"3.Display Books"<<endl;
+        cout<<"4.Display Tapes"<<endl;
+        cout<<"5.exit"<<endl;
+        cin>>choice;
+
+        switch(choice){
+            case 1: if (boook_count<10){
+                books[boook_count].addbook();
+                boook_count++;
+                }
+                else{
+                    cout<<"its full"<<endl;
+                }
+                break;
+            case 2: if (tape_count<10){
+                tapes[tape_count].addtape();
+                    tape_count++;
+                }
+                else{
+                    cout<<"its full"<<endl;
+                }
+                break;
+            case 3:if(boook_count==0){
+                cout<<"its empty"<<endl;
+                }
+                else{
+                    for (int i = 0; i < boook_count; i++)
+                    {
+                        books[i].displaybook();
+                    }
+                    
+                }
+                break;
+            case 4:if(tape_count==0){
+                cout<<"its empty"<<endl;
+
+                }
+                    else{
+                    for (int i = 0; i < tape_count; i++)
+                    {
+                        tapes[i].displaytape();
+                    }
+                
+                    }
+                    break;
+            case 5:
+                cout<<"exit the system";
+                break;
+            default:
+                cout<<"Invalid Choice choose again"<<endl;
+
+        }
+
+    }
+    return 0;
+
+}
+
+
+
+CODE 4  FILE
+
+
+#include <iostream>
+#include <fstream> // for file operations
+
+using namespace std;
+int main() {
+
+    fstream outputFile;
+    fstream inputFile;
+
+    outputFile.open("example.txt");
+
+    if (!outputFile) {
+        cerr << "File could not be opened for writing!" << endl;
+        return 1;
+    }
+
+    outputFile << "Hello, this is a test file." << endl;
+    outputFile << "This file is created by a C++ program." << endl;
+    outputFile << "File handling in C++ is fun!" << endl;
+
+    outputFile.close();
+
+    inputFile.open("example.txt");
+
+    if (!inputFile) {
+        cerr << "File could not be opened for reading!" << endl;
+        return 1;
+    }
+
+    string line;
+    while (getline(inputFile, line)) {
+        cout << line << endl;
+    }
+
+    inputFile.close();
+
+    return 0;
+}
+
+CODE 5 SELECTION
+
+
+#include <iostream>
+using namespace std;
+
+// Template function for Selection Sort
+template <typename T>
+void selectionSort(T arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+        // Swap the elements
+        T temp = arr[i];
+        arr[i] = arr[minIndex];
+        arr[minIndex] = temp;
+    }
+}
+
+// Template function to print the array
+template <typename T>
+void printArray(T arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    // Integer array
+    int intArr[] = {64, 25, 12, 22, 11};
+    int n1 = sizeof(intArr) / sizeof(intArr[0]);
+    cout << "Original Integer Array: ";
+    printArray(intArr, n1);
+    
+    selectionSort(intArr, n1);
+    cout << "Sorted Integer Array: ";
+    printArray(intArr, n1);
+    
+    // Float array
+    float floatArr[] = {64.5, 25.3, 12.1, 22.8, 11.9};
+    int n2 = sizeof(floatArr) / sizeof(floatArr[0]);
+    cout << "\nOriginal Float Array: ";
+    printArray(floatArr, n2);
+    
+    selectionSort(floatArr, n2);
+    cout << "Sorted Float Array: ";
+    printArray(floatArr, n2);
+    
+    return 0;
+}
+
+CODE 6 INSERTION
+
+
+#include <iostream>
+using namespace std;
+
+// Template function for Insertion Sort
+template <typename T>
+void insertionSort(T arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        T key = arr[i];
+        int j = i - 1;
+        
+        // Move elements of arr[0..i-1] that are greater than key to one position ahead
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+// Template function to print the array
+template <typename T>
+void printArray(T arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    // Integer array
+    int intArr[] = {64, 25, 12, 22, 11};
+    int n1 = sizeof(intArr) / sizeof(intArr[0]);
+    cout << "Original Integer Array: ";
+    printArray(intArr, n1);
+    
+    insertionSort(intArr, n1);
+    cout << "Sorted Integer Array: ";
+    printArray(intArr, n1);
+    
+    // Float array
+    float floatArr[] = {64.5, 25.3, 12.1, 22.8, 11.9};
+    int n2 = sizeof(floatArr) / sizeof(floatArr[0]);
+    cout << "\nOriginal Float Array: ";
+    printArray(floatArr, n2);
+    
+    insertionSort(floatArr, n2);
+    cout << "Sorted Float Array: ";
+    printArray(floatArr, n2);
+    
+    return 0;
+}
+
+
+CODE 7 STL PERSON
+
+
+#include <iostream>
+#include <vector>
+#include <algorithm> // For sort()
+using namespace std;
+
+// Class to represent a Person
+class Person {
+private:
+    string name;
+    string dob; // Date of Birth in format "DD/MM/YYYY"
+    string phone;
+
+public:
+    // Constructor to initialize Person
+    Person(string n, string d, string p) {
+        name = n;
+        dob = d;
+        phone = p;
+    }
+
+    // Getters
+    string getName() const {
+        return name;
+    }
+
+    string getDob() const {
+        return dob;
+    }
+
+    string getPhone() const {
+        return phone;
+    }
+
+    // Display Person details
+    void display() const {
+        cout << "Name: " << name 
+             << ", DOB: " << dob 
+             << ", Phone: " << phone << "\n";
+    }
+};
+
+// Function to display all persons
+void displayPersons(const vector<Person>& persons) {
+    cout << "\n--- Personal Records ---\n";
+    for (const auto& person : persons) {
+        person.display();
+    }
+}
+
+int main() {
+    // Step 1: Create a vector of personal records
+    vector<Person> persons = {
+        Person("Alice", "12/02/2000", "9876543210"),
+        Person("Bob", "25/06/1998", "9123456780"),
+        Person("Charlie", "15/09/2002", "9123678543"),
+        Person("David", "30/12/1999", "8912345678"),
+        Person("Eve", "02/04/2001", "9812345670")
+    };
+
+    cout << "Original List of Personal Records:";
+    displayPersons(persons);
+
+    // Step 2: Sort the records by name
+    sort(persons.begin(), persons.end(), [](const Person& a, const Person& b) {
+        return a.getName() < b.getName(); // Sort by name in ascending order
+    });
+
+    cout << "\nSorted List of Personal Records (by Name):";
+    displayPersons(persons);
+
+    // Step 3: Search for a person by name
+    string searchName;
+    cout << "\nEnter the Name of the person to search: ";
+    cin >> searchName;
+
+    bool found = false;
+    for (const auto& person : persons) {
+        if (person.getName() == searchName) {
+            cout << "\nPerson Found!\n";
+            person.display();
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        cout << "\nPerson with Name " << searchName << " not found!\n";
+    }
+
+    return 0;
+}
+
+
+CODE 8 STL ITEMS
+
+
+#include<iostream>
+#include<algorithm>
+#include<vector>
+using namespace std;
+class Item{
+    private:
+    int id;
+    string name;
+    float price;
+    int quantity;
+
+    public:
+    Item(int i, string n, float p, int q){
+        id=i;
+        name=n;
+        price=p;
+        quantity=q;
+
+    }
+    int getid() const{
+        return id;
+    }
+    string getname() const{
+        return name;
+    }
+    float getprice() const{
+
+        return price;
+    }
+    int getquantity() const{
+        return quantity;
+    }
+    void display() const{
+        cout<<"id:"<<id<<"name:"<<name<<"price:"<<price<<"quantity:"<<quantity<<endl;
+    }
+};
+void displayItems(const vector<Item>& items){
+    cout<<"----items are-------"<<endl;
+    for(const auto& item : items){
+        item.display();
+    }
+    
+}
+
+int main(){
+    vector <Item> items={
+        Item(101,"Laptop",44444.322,3),
+        Item(102,"Comp",78899,9)
+
+    };
+    cout<<"Original Records";
+    displayItems(items);
+    int searchcode;
+    cin>>searchcode;
+    bool found=false;
+    for(const auto& item: items){
+        if (item.getid()==searchcode)
+        {
+            cout<<"found";
+            item.display();
+            found=true;
+            break;
+        }
+        
+    }
+    if(!found){
+        cout<<"not found";
+
+    }
+    return 0;
+
+
+}
